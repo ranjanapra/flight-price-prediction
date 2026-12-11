@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flight Price Prediction</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fa;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #183153;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            background: #1769aa;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #104d80;
+        }
+
+        .result {
+            text-align: center;
+            color: green;
+            font-size: 20px;
+            margin-top: 25px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Flight Price Prediction</h1>
+
+    <form action="/predict" method="POST">
+
+        <label>Airline</label>
+        <select name="Airline" required>
+            <option value="">Select Airline</option>
+            <option value="Jet Airways">Jet Airways</option>
+            <option value="IndiGo">IndiGo</option>
+            <option value="Air India">Air India</option>
+            <option value="Multiple carriers">Multiple carriers</option>
+            <option value="SpiceJet">SpiceJet</option>
+            <option value="Vistara">Vistara</option>
+            <option value="Air Asia">Air Asia</option>
+            <option value="GoAir">GoAir</option>
+            <option value="Trujet">Trujet</option>
+            <option value="Jet Airways Business">Jet Airways Business</option>
+            <option value="Multiple carriers Premium economy">Multiple carriers Premium economy</option>
+            <option value="Vistara Premium economy">Vistara Premium economy</option>
+        </select>
+
+        <label>Source</label>
+        <select name="Source" required>
+            <option value="">Select Source</option>
+            <option value="Banglore">Banglore</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Kolkata">Kolkata</option>
+            <option value="Mumbai">Mumbai</option>
+        </select>
+
+        <label>Destination</label>
+        <select name="Destination" required>
+            <option value="">Select Destination</option>
+            <option value="Banglore">Banglore</option>
+            <option value="Cochin">Cochin</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Kolkata">Kolkata</option>
+            <option value="New Delhi">New Delhi</option>
+        </select>
+
+        <label>Date of Journey</label>
+        <input type="date" name="Date_of_Journey" required>
+
+        <label>Departure Time</label>
+        <input type="time" name="Dep_Time" required>
+
+        <label>Arrival Time</label>
+        <input type="time" name="Arrival_Time" required>
+
+        <label>Total Stops</label>
+        <select name="Total_Stops" required>
+            <option value="">Select Stops</option>
+            <option value="0">Non-stop</option>
+            <option value="1">1 Stop</option>
+            <option value="2">2 Stops</option>
+            <option value="3">3 Stops</option>
+            <option value="4">4 Stops</option>
+        </select>
+
+        <label>Duration Hours</label>
+        <input type="number" name="Duration_Hours" min="0" required>
+
+        <label>Duration Minutes</label>
+        <input type="number" name="Duration_Minutes" min="0" max="59" required>
+
+        <button type="submit">Predict Flight Price</button>
+
+    </form>
+
+    <div class="result">
+        {{ prediction_text }}
+    </div>
+
+</div>
+
+</body>
+</html>
